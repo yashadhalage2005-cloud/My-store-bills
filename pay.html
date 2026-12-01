@@ -1,0 +1,6 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Pay now</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:18px system-ui,sans-serif;background:#eef2f6;color:#14212e;margin:0;padding:24px;text-align:center}.c{max-width:380px;margin:40px auto;background:#fff;border-radius:12px;padding:24px;border:1px solid #d5dde6}a.b{display:block;background:#1d4e89;color:#fff;border-radius:8px;padding:14px;text-decoration:none;margin:16px 0}small{color:#5f6f7f}</style></head><body><div class="c"><h2 id="n"></h2><div style="font-size:32px;font-weight:700" id="a"></div><small id="t"></small><a class="b" id="go" href="#">Tap to pay</a><small>If the payment app does not open, pay to this UPI ID:<br><b id="u"></b></small></div>
+<script>const q=new URLSearchParams(location.search),pa=q.get('pa')||'',pn=q.get('pn')||'',am=q.get('am')||'',tn=q.get('tn')||'';
+document.getElementById('n').textContent=pn;document.getElementById('a').textContent='Rs. '+am;document.getElementById('t').textContent=tn;document.getElementById('u').textContent=pa;
+const link='upi://pay?pa='+encodeURIComponent(pa)+'&pn='+encodeURIComponent(pn)+'&am='+encodeURIComponent(am)+'&cu=INR&tn='+encodeURIComponent(tn);
+document.getElementById('go').href=link;if(pa&&am)setTimeout(()=>{location.href=link},400);</script></body></html>
